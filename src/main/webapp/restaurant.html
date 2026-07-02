@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodies | Premium Dark Interface</title>
+<style>
+/* Global Brand Rules - Premium Dark Palette */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+:root {
+	--zomato-red: #e23744; /* Accent Crimson Brand Color */
+	--bg-dark: #090a0f; /* Deep Pitch Black Canvas */
+	--bg-card: #131520; /* Elevated Dark Grey Card Surface */
+	--text-main: #f1f5f9; /* Pure Crisp White Typography */
+	--text-muted: #94a3b8; /* High-Contrast Secondary Slate */
+	--border-dark: #1e293b; /* Subtle Border Outlines */
+	--rating-green: #24963f; /* Restaurant Rating Accent */
+}
+
+body {
+	background-color: var(--bg-dark);
+	color: var(--text-main);
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+/* 1. Dark Navigation Bar */
+.navbar {
+	background-color: #0b0d14;
+	padding: 1.2rem 10%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	border-bottom: 1px solid var(--border-dark);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-left {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+	flex-grow: 1;
+	max-width: 65%;
+}
+
+.nav-logo {
+	color: var(--zomato-red);
+	font-size: 2rem;
+	font-weight: 800;
+	text-decoration: none;
+	font-style: italic;
+	letter-spacing: -1.5px;
+}
+
+/* Search Amenities with Dark Contrast */
+.search-container {
+	display: flex;
+	align-items: center;
+	background: #131622;
+	border: 1px solid var(--border-dark);
+	border-radius: 8px;
+	padding: 0.6rem 1rem;
+	width: 100%;
+}
+
+.search-icon {
+	color: var(--text-muted);
+	margin-right: 10px;
+	font-size: 0.9rem;
+}
+
+.search-bar {
+	background: transparent;
+	border: none;
+	outline: none;
+	width: 100%;
+	font-size: 0.95rem;
+	color: var(--text-main);
+}
+
+.search-bar::placeholder {
+	color: #576574;
+}
+
+/* Authentication Controls */
+.nav-right {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+.btn-auth {
+	font-size: 1.05rem;
+	color: var(--text-main);
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-weight: 500;
+	transition: color 0.2s;
+	text-decoration: none;
+}
+
+.btn-auth:hover {
+	color: var(--zomato-red);
+}
+
+.btn-register {
+	background-color: var(--zomato-red);
+	color: white !important;
+	padding: 0.6rem 1.4rem;
+	border-radius: 8px;
+	font-weight: 500;
+	transition: background-color 0.2s;
+}
+
+.btn-register:hover {
+	background-color: #cb202d;
+}
+
+/* 2. Restaurant Section Layout */
+.section-container {
+	max-width: 1200px;
+	width: 100%;
+	margin: 2.5rem auto 0 auto;
+	padding: 0 2rem;
+}
+
+.section-title {
+	font-size: 1.8rem;
+	font-weight: 600;
+	letter-spacing: -0.3px;
+	margin-bottom: 1.8rem;
+	color: var(--text-main);
+}
+
+/* 3. The 20 Targeted Restaurant Cards Grid */
+.restaurant-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+	gap: 1.8rem;
+	margin-bottom: 5rem;
+}
+
+.restaurant-card {
+	background: var(--bg-card);
+	border-radius: 15px;
+	padding: 12px;
+	cursor: pointer;
+	transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+	border: 1px solid #1e293b;
+	text-decoration: none;
+	color: inherit;
+}
+
+.restaurant-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+	border: 1px solid #334155;
+}
+
+.img-wrapper {
+	width: 100%;
+	height: 180px;
+	border-radius: 10px;
+	overflow: hidden;
+	position: relative;
+	background-color: #0f111a;
+}
+
+.restaurant-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.3s ease;
+}
+
+.restaurant-card:hover .restaurant-img {
+	transform: scale(1.04);
+}
+
+.pro-offer {
+	position: absolute;
+	bottom: 12px;
+	left: 0;
+	background-color: #257cff;
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 600;
+	padding: 3px 8px;
+	border-radius: 0 4px 4px 0;
+}
+
+.card-info-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 0.8rem;
+}
+
+.res-name {
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--text-main);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 75%;
+}
+
+.rating-badge {
+	background-color: var(--rating-green);
+	color: white;
+	font-size: 0.8rem;
+	font-weight: 700;
+	padding: 2px 6px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	line-height: 1;
+}
+
+.res-cuisines {
+	font-size: 0.88rem;
+	color: var(--text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 65%;
+}
+
+.res-price {
+	font-size: 0.88rem;
+	color: var(--text-muted);
+}
+
+.delivery-timeline {
+	display: flex;
+	justify-content: flex-end;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--zomato-red);
+	margin-top: 0.5rem;
+}
+
+/* Dark Footer Rules */
+.footer {
+	background-color: #0b0d14;
+	color: var(--text-muted);
+	text-align: center;
+	padding: 2.5rem 10%;
+	font-size: 0.9rem;
+	border-top: 1px solid var(--border-dark);
+	margin-top: auto;
+}
+</style>
+</head>
+<body>
+
+	<nav class="navbar">
+		<div class="nav-left">
+			<a href="#" class="nav-logo">foodies</a>
+			<div class="search-container">
+				<span class="search-icon">🔍</span> <input type="text"
+					class="search-bar"
+					placeholder="Search for restaurant, cuisine or a dish...">
+			</div>
+		</div>
+
+		<div class="nav-right">
+			<button class="btn-auth">Log in</button>
+			<button class="btn-auth btn-register">Sign up</button>
+		</div>
+	</nav>
+
+	<main class="section-container">
+		<h2 class="section-title">Popular Delivery Restaurants</h2>
+
+		<div class="restaurant-grid" id="restaurant-card-hook"></div>
+	</main>
+
+	<footer class="footer">
+		<p>&copy; 2026 Foodies Dark Mode Tech Architecture. All rights
+			reserved.</p>
+	</footer>
+
+	<script>
+    const gridContainer = document.getElementById('restaurant-card-hook');
+
+    // Fixed & Verified Dataset: 20 explicitly paired objects with bulletproof image URLs
+    const restaurantData = [
+        { name: "Thalappakatti Biryani", cuisine: "Biryani, Mughlai", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&auto=format&fit=crop&q=80" },
+        { name: "The Pizza Square", cuisine: "Pizzas, Fast Food", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&auto=format&fit=crop&q=80" },
+        { name: "Burger King", cuisine: "Burgers, Sides", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=80" },
+        { name: "Saravana Bhavan", cuisine: "Pure Veg, South Indian", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500&auto=format&fit=crop&q=80" },
+        { name: "Anjappar Chettinad", cuisine: "Chettinad, Non-Veg", img: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=500&auto=format&fit=crop&q=80" }, // Fixed Anjappar Non-veg chicken dish
+        { name: "Wow! Momo", cuisine: "Chinese, Fast Food", img: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=500&auto=format&fit=crop&q=80" },
+        { name: "Baskin Robbins", cuisine: "Desserts, Ice Cream", img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&auto=format&fit=crop&q=80" },
+        { name: "Subway Eats", cuisine: "Healthy Salads, Wraps", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=80" },
+        { name: "SS Hyderabad Biryani", cuisine: "Biryani, Traditional", img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500&auto=format&fit=crop&q=80" },
+        { name: "Sangeetha Veg", cuisine: "South & North Indian Veg", img: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=500&auto=format&fit=crop&q=80" },
+        { name: "A2B - Adyar Ananda Bhavan", cuisine: "Sweets, South Indian Veg", img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&auto=format&fit=crop&q=80" }, // Fixed A2B Traditional Plate
+        { name: "The Pasta Club", cuisine: "Italian, Pastas", img: "https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=500&auto=format&fit=crop&q=80" },
+        { name: "Wok Express", cuisine: "Asian, Noodles, Soups", img: "https://images.unsplash.com/photo-1606471191009-63994c53433b?w=500&auto=format&fit=crop&q=80" },
+        { name: "Belgian Waffle Co.", cuisine: "Waffles, Desserts", img: "https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&auto=format&fit=crop&q=80" }, // Fixed crisp Waffles / Baking photo
+        { name: "Copper Chimney", cuisine: "North Indian, Tandoor", img: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=500&auto=format&fit=crop&q=80" },
+        { name: "KFC Crunchers", cuisine: "Fried Chicken, Fast Food", img: "https://images.unsplash.com/photo-1513639776629-7b61b0ac49cb?w=500&auto=format&fit=crop&q=80" },
+        { name: "Cream & Fudge", cuisine: "Gourmet Ice Cream", img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=500&auto=format&fit=crop&q=80" },
+        { name: "Roll Cafe", cuisine: "Kathi Rolls, Wraps", img: "https://images.unsplash.com/photo-1610614819513-58e34989848b?w=500&auto=format&fit=crop&q=80" }, // Fixed Roll Cafe delicious wraps
+        { name: "Starbucks Coffee", cuisine: "Beverages, Café Foods", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=80" },
+        { name: "Juice Lounge", cuisine: "Fresh Juice, Shakes", img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=500&auto=format&fit=crop&q=80" }
+    ];
+
+    // Direct Loop rendering exactly 20 flawless pairs
+    restaurantData.forEach((res, i) => {
+        const rating = (3.8 + Math.random() * 1.1).toFixed(1);
+        const price = 150 + Math.floor(Math.random() * 350);
+        const deliveryTime = 15 + Math.floor(Math.random() * 35);
+
+        gridContainer.innerHTML += `
+            <a href="#" class="restaurant-card">
+                <div class="img-wrapper">
+                    <img src="${res.img}" alt="${res.name}" class="restaurant-img" loading="lazy">
+                    ${(i + 1) % 4 === 0 ? '<div class="pro-offer">PRO: Flat 15% OFF</div>' : ''}
+                </div>
+                <div class="card-info-row">
+                    <div class="res-name">${res.name}</div>
+                    <div class="rating-badge">${rating} ★</div>
+                </div>
+                <div class="card-info-row">
+                    <div class="res-cuisines">${res.cuisine}</div>
+                    <div class="res-price">₹${price} for one</div>
+                </div>
+                <div class="delivery-timeline">
+                    <span>${deliveryTime} mins</span>
+                </div>
+            </a>
+        `;
+    });
+</script>
+</body>
+</html>
