@@ -41,6 +41,13 @@ public class User {
 		this.lastLoginDate = lastLoginDate;
 	}
 
+	public User(int userId, String userName, String email, String address) {
+		this.userId = userId;
+		this.userName = userName;
+		this.email = email;
+		this.address = address;
+	}
+
 	public int getUserId() {
 		return userId;
 	}

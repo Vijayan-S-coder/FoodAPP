@@ -11,5 +11,7 @@ public interface RestaurantDAO {
 	Restaurant getRestaurant(int restaurantId);
 	boolean updateRestaurant(Restaurant restaurant);
 	boolean deleteRestaurant(int restaurantId);
+	List<Restaurant> getAllRestaurantsByOwner(int ownerId);
+	
 	
 }

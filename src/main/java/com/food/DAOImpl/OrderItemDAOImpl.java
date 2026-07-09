@@ -19,6 +19,7 @@ public class OrderItemDAOImpl implements OrderItemDAO{
 	private static final String GET_ORDERITEM = "SELECT * FROM orderitems "
 			+ "WHERE orderitemId = ? ";
 	private static final String GET_ALL_ORDERITEM = "SELECT * FROM orderitems";
+	private static final String GET_ORDERITEM_ORDER_ID = "SELECT * FROM orderitems WHERE orderId = ? ";
 
 	@Override
 	public boolean addOrderItem(OrderItem orderitem) {
@@ -79,6 +80,37 @@ public class OrderItemDAOImpl implements OrderItemDAO{
 		}
 		
 		return orderitem;
+	}
+	
+	@Override
+	public List<OrderItem> getOrderItemByOrderId(int orderId) {
+		
+		List<OrderItem> items = new ArrayList<>();
+		
+		
+		try (
+				Connection connection = DBConnection.getConnection();
+				PreparedStatement st = connection.prepareStatement(GET_ORDERITEM_ORDER_ID);
+				
+				){
+			
+			st.setInt(1, orderId);
+			ResultSet res = st.executeQuery();
+			
+			while(res.next()) {
+				int orderItemId = res.getInt("orderitemId");
+				int menuId = res.getInt("menuId");
+				int quantity = res.getInt("quantity");
+				double totalItem = res.getDouble("itemTotal");
+				
+				items.add(new OrderItem(orderItemId,orderId,menuId,quantity,totalItem));
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		return items;
 	}
 
 	@Override

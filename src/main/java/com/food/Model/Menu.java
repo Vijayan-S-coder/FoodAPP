@@ -32,6 +32,14 @@ public class Menu {
 	}
 
 
+	public Menu(String name, double price, String category,int restaurantId, String menuImg) {
+		this.name = name;
+		this.price = price;
+		this.category = category;
+		this.restaurantId = restaurantId;
+		this.menuImg = menuImg;
+	}
+
 	public int getMenuId() {
 		return menuId;
 	}

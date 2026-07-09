@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ page import="com.food.Model.Cart , com.food.Model.CartItem"%>
+<%@ page import="com.food.Model.Cart , com.food.Model.CartItem,com.food.Model.User"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -319,6 +319,7 @@ select.form-control {
 	<%
 	Cart cart = (Cart) session.getAttribute("cart");
 	Integer restaurantId = (Integer) session.getAttribute("restaurantId");
+	User user = (User)session.getAttribute("user");
 	%>
 
 	<nav class="navbar">
@@ -345,13 +346,13 @@ select.form-control {
 
 						<div class="form-group">
 							<label for="fullName">Full Name</label> <input type="text"
-								id="fullName" name="fullName" class="form-control" required>
+								id="fullName" name="fullName" class="form-control" value="<%=user.getUserName()%>" required>
 						</div>
 
 						<div class="form-row">
 							<div class="form-group">
 								<label for="email">Email Address</label> <input type="email"
-									id="email" name="email" class="form-control" required>
+									id="email" name="email" class="form-control" value="<%=user.getEmail()%>" required>
 							</div>
 							<div class="form-group">
 								<label for="phone">Phone Number</label> <input type="tel"
@@ -361,7 +362,7 @@ select.form-control {
 
 						<div class="form-group">
 							<label for="address">Delivery Address</label>
-							<textarea id="address" name="address" class="form-control"
+							<textarea id="address" name="deliveryAddress" class="form-control" value="<%=user.getAddress()%>"
 								required></textarea>
 						</div>
 

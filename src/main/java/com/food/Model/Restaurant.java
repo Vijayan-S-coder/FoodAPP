@@ -7,12 +7,13 @@ public class Restaurant {
 	private double rating;
 	private String address;
 	private String imageURL;
+	private int ownerId;
 
 	public Restaurant() {
 		super();
 	}
 
-	public Restaurant(int restaurantId, String name, String cuisine_type, double rating, String address,String imageURL) {
+	public Restaurant(int restaurantId, String name, String cuisine_type, double rating, String address,String imageURL,int ownerId) {
 		super();
 		this.restaurantId = restaurantId;
 		this.name = name;
@@ -20,7 +21,17 @@ public class Restaurant {
 		this.rating = rating;
 		this.address = address;
 		this.imageURL = imageURL;
-		
+		this.ownerId = ownerId;
+	}
+
+	public Restaurant(String name, String cuisine_type, double rating, String address, String imageURL, int ownerId) {
+
+		this.name = name;
+		this.cuisine_type = cuisine_type;
+		this.rating = rating;
+		this.address = address;
+		this.imageURL = imageURL;
+		this.ownerId = ownerId;
 	}
 
 	public int getRestaurantId() {
@@ -71,11 +82,20 @@ public class Restaurant {
 	public void setImageURL(String imageURL) {
 		this.imageURL = imageURL;
 	}
+	
+	public int getOwnerId() {
+		return ownerId;
+	}
+
+	public void setOwnerId(int ownerId) {
+		this.ownerId = ownerId;
+	}
 
 	@Override
 	public String toString() {
-		return "Restaurant [restaurantId=" + restaurantId + ", name=" + name + ", cuisine_type=" + cuisine_type + ", rating=" + rating
-				+ ", address=" + address + "imageURL=" + imageURL + "]";
+		return "Restaurant [restaurantId=" + restaurantId + ", name=" + name + ", cuisine_type=" + cuisine_type
+				+ ", rating=" + rating + ", address=" + address + ", imageURL=" + imageURL + ", ownerId=" + ownerId
+				+ "]";
 	}
 
 	

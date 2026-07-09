@@ -252,10 +252,7 @@ body {
 	<nav class="navbar">
 		<div class="nav-left">
 			<a href="#" class="nav-logo">foodies</a>
-			<div class="search-container">
-				<span class="search-icon">🔍</span> <input type="text"
-					class="search-bar" placeholder="Search for a dish...">
-			</div>
+			
 		</div>
 	</nav>
 

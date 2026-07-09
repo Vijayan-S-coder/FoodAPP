@@ -29,12 +29,7 @@ public class CheckoutServlet extends HttpServlet {
 		Cart cart = (Cart)session.getAttribute("cart");
 		int restaurantId = (Integer)session.getAttribute("restaurantId");
 		double finalAmount = (Double)session.getAttribute("finalAmount");
-		
-		System.out.println("=== DEBUGGING SESSION DATA ===");
-		System.out.println("User object exists? " + (user != null));
-		System.out.println("RestaurantId value in Session: " + restaurantId);
-		System.out.println("Cart object exists? " + (cart != null));
-		
+	
 		if(user == null) {
 			RequestDispatcher requestDispatcher = req.getRequestDispatcher("login.html");
 			requestDispatcher.forward(req, resp);
@@ -47,6 +42,11 @@ public class CheckoutServlet extends HttpServlet {
 			order.setTotalAmount(finalAmount);
 			order.setStatus("Pending");
 			order.setPaymentMethod(req.getParameter("paymentMethod"));
+			String deliveryAddress = req.getParameter("deliveryAddress");
+			String city = req.getParameter("city");
+			String pincode = req.getParameter("pincode");
+			deliveryAddress = deliveryAddress + city + pincode;
+			order.setDeliveryAddress(deliveryAddress);
 			
 			OrderDAOImpl orderDAO = new OrderDAOImpl();
 			int generatedOrderId = orderDAO.addOrder(order);

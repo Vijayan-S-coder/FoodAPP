@@ -14,10 +14,10 @@ import com.food.utility.DBConnection;
 
 public class MenuDAOImpl implements MenuDAO {
 
-	private static String INSERT_QUERY = "INSERT INTO `menuitems`(`name`,`price`,`category`) " + "VALUES (?,?,?); ";
-	private static String GET_MENU = "SELECT * FROM `menuitems` " + "WHERE menuId = ? ";
-	private static String GET_ALL_MENU = "SELECT * FROM `menuitems`;";
-	private static String UPDATE_MENU = "UPDATE `menuitems` set name = ?, price = ? , category = ? , restaurantId = ? , image_url = ? "
+	private static final String INSERT_QUERY = "INSERT INTO `menuitems`(`name`,`price`,`category`,`restaurantId`,`image_url`) " + "VALUES (?,?,?,?,?); ";
+	private static final String GET_MENU = "SELECT * FROM `menuitems` " + "WHERE menuId = ? ";
+	private static final String GET_ALL_MENU = "SELECT * FROM `menuitems`;";
+	private static final String UPDATE_MENU = "UPDATE `menuitems` set name = ?, price = ? , category = ? , restaurantId = ? , image_url = ? "
 			+ "WHERE menuId = ? ";
 	private static final String DELETE_MENU = "DELETE FROM `menuitems` WHERE menuId = ? ";
 	private static final String GET_MENU_BY_RESTAURANT_ID = "SELECT * FROM `menuitems` " + "WHERE restaurantId = ? ";
@@ -33,6 +33,8 @@ public class MenuDAOImpl implements MenuDAO {
 			st.setString(1, menu.getName());
 			st.setDouble(2, menu.getPrice());
 			st.setString(3, menu.getCategory());
+			st.setInt(4, menu.getRestaurantId());
+			st.setString(5, menu.getMenuImg());
 
 			int row = st.executeUpdate();
 

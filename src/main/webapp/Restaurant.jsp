@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%@ page import="java.util.List, com.food.Model.Restaurant"%>
+<%@ page
+	import="java.util.List,com.food.Model.User, com.food.Model.Restaurant"%>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -268,6 +269,58 @@ body {
 	border-top: 1px solid var(--border-dark);
 	margin-top: auto;
 }
+.profile-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%; /* Makes it a circle */
+	object-fit: cover;
+	border: 2px solid var(--border-dark);
+	transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+		box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.profile-icon:hover {
+	cursor: hand;
+	 transform: scale(1.1); /* Zoom in by 10% */
+    border-color: var(--zomato-red);
+    box-shadow: 0 0 20px rgba(226, 55, 68, 0.5); /* Soft red glow */
+}
+.logout-btn {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-muted);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-block;
+    
+    /* Smooth transitions for scaling, colors, and shadows */
+    transition: background-color 0.3s ease, 
+                border-color 0.3s ease, 
+                color 0.3s ease, 
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: var(--zomato-red);
+    border-color: var(--zomato-red);
+    color: #ffffff;
+    
+    /* Gently lifts the button on hover */
+    transform: translateY(-2px);
+    
+    /* Soft red shadow glow */
+    box-shadow: 0 4px 12px rgba(226, 55, 68, 0.3);
+}
+
+.logout-btn:active {
+    /* Pushes it back down when clicked */
+    transform: translateY(0);
+}
+
 </style>
 </head>
 <body>
@@ -275,16 +328,34 @@ body {
 	<nav class="navbar">
 		<div class="nav-left">
 			<a href="#" class="nav-logo">foodies</a>
-			<div class="search-container">
-				<span class="search-icon">🔍</span> <input type="text"
-					class="search-bar"
-					placeholder="Search for restaurant, cuisine or a dish...">
-			</div>
+
 		</div>
 
 		<div class="nav-right">
-			<a href = "login.html"><button class="btn-auth" >Log in</button></a>
-			<a href = "register.html"><button class="btn-auth btn-register">Sign up</button></a>
+			<% 
+				User user = (User)session.getAttribute("user");
+				if(user != null){
+			
+			%>
+
+			<a href="orderhistory"><button class="btn-auth">Order
+					History</button></a> <a href="profile.jsp"> <img
+				src="https://ui-avatars.com/api/?name=<%=user.getUserName()%>&background=e23744&color=fff&rounded=true"
+				alt="Profile" class="profile-icon">
+			</a> <a href="login.html" class="nav-item logout-btn">Log Out</a>
+			<%
+				}
+				else{
+					
+			%>
+			<a href="login.html"><button class="btn-auth">Log in</button></a> <a
+				href="register.html"><button class="btn-auth btn-register">Sign
+					up</button></a>
+
+			<%
+				}
+			%>
+
 		</div>
 	</nav>
 
@@ -300,18 +371,18 @@ body {
 			
 			%>
 
-			<a href="menu?restaurantId=<%=restaurant.getRestaurantId()%>" class="restaurant-card">
+			<a href="menu?restaurantId=<%=restaurant.getRestaurantId()%>"
+				class="restaurant-card">
 				<div class="img-wrapper">
-					<img
-						src= "<%=restaurant.getImageURL()%>"
-						alt="Restaurant Name" class="restaurant-img" loading="lazy">
+					<img src="<%=restaurant.getImageURL()%>" alt="Restaurant Name"
+						class="restaurant-img" loading="lazy">
 
-					<div class="pro-offer">PRO: Flat 15% OFF</div>
 				</div>
 
 				<div class="card-info-row">
 					<div class="res-name"><%= restaurant.getName() %></div>
-					<div class="rating-badge"><%= restaurant.getRating() %>★</div>
+					<div class="rating-badge"><%= restaurant.getRating() %>★
+					</div>
 				</div>
 
 				<div class="card-info-row">
@@ -319,7 +390,7 @@ body {
 				</div>
 
 				<div class="card-info-row">
-					<div class = "res-name"><%= restaurant.getAddress() %></div>
+					<div class="res-name"><%= restaurant.getAddress() %></div>
 				</div>
 			</a>
 			<%

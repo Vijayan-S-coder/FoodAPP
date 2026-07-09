@@ -14,11 +14,12 @@ import com.food.utility.DBConnection;
 
 public class RestaurantDAOImpl implements RestaurantDAO {
 
-	private static final String INSERT_QUERY = "INSERT INTO restaurants(name,cuisine_type,rating,address) VALUES (?,?,?,?); ";
+	private static final String INSERT_QUERY = "INSERT INTO restaurants(name,cuisine_type,rating,address,image_url,ownerId) VALUES (?,?,?,?,?,?); ";
 	private static final String GET_ALL_RESTAURANT = "SELECT * FROM `restaurants`";
 	private static final String GET_RESTAURANT = "SELECT * FROM `restaurants` WHERE restaurantId = ? ";
-	private static final String UPDATE_RESTAURANT = "UPDATE `restaurants` SET name = ?, cuisine_type = ?, rating = ?, address = ?,image_url = ? where restaurantId = ?";
+	private static final String UPDATE_RESTAURANT = "UPDATE `restaurants` SET name = ?, cuisine_type = ?, rating = ?, address = ?,image_url = ?, ownerId = ? where restaurantId = ?";
 	private static final String DELETE_RESTAURANT = "DELETE FROM `restaurants` WHERE restaurantId = ?";
+	private static final String GET_RESTAURANT_BY_OWNER = "SELECT * FROM `restaurants` WHERE ownerId = ? ";
 
 	@Override
 	public boolean addRestaurant(Restaurant restaurant) {
@@ -33,6 +34,7 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 			statement.setDouble(3, restaurant.getRating());
 			statement.setString(4, restaurant.getAddress());
 			statement.setString(5, restaurant.getImageURL());
+			statement.setInt(6, restaurant.getOwnerId());
 
 			int res = statement.executeUpdate();
 			if (res > 0) {
@@ -62,8 +64,9 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 				double rating = res.getDouble("rating");
 				String address = res.getString("address");
 				String imageURL = res.getString("image_url");
+				int ownerId = res.getInt("ownerId");
 
-				Restaurant restaurant = new Restaurant(restaurantId, name, cusineType, rating, address,imageURL);
+				Restaurant restaurant = new Restaurant(restaurantId, name, cusineType, rating, address,imageURL,ownerId);
 				restaurantList.add(restaurant);
 
 			}
@@ -91,9 +94,10 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 				String cusineType = res.getString("cuisine_type");
 				double rating = res.getDouble("rating");
 				String address = res.getString("address");
-				String imageURL = res.getString("imageURL");
+				String imageURL = res.getString("image_url");
+				int ownerId = res.getInt("ownerId");
 				
-				restaurant = new Restaurant(id, name, cusineType, rating, address,imageURL);
+				restaurant = new Restaurant(id, name, cusineType, rating, address,imageURL,ownerId);
 			}
 
 		} catch (SQLException e) {
@@ -102,7 +106,36 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 
 		return restaurant;
 	}
-
+	
+	@Override
+	public List<Restaurant> getAllRestaurantsByOwner(int ownerId) {
+		
+		List<Restaurant> restaurants = new ArrayList<Restaurant>();
+		
+		try (Connection connection = DBConnection.getConnection();
+				PreparedStatement st = connection.prepareStatement(GET_RESTAURANT_BY_OWNER);) {
+			
+			st.setInt(1, ownerId);
+			ResultSet res = st.executeQuery();
+			while (res.next()) {
+				int id = res.getInt("restaurantId");
+				String name = res.getString("name");
+				String cusineType = res.getString("cuisine_type");
+				double rating = res.getDouble("rating");
+				String address = res.getString("address");
+				String imageURL = res.getString("image_url");
+				
+				Restaurant restaurant = new Restaurant(id, name, cusineType, rating, address,imageURL,ownerId);
+				restaurants.add(restaurant);
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		return restaurants;
+	}
+	
 	@Override
 	public boolean updateRestaurant(Restaurant restaurant) {
 
@@ -116,8 +149,9 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 			st.setString(2, restaurant.getCuisine_type());
 			st.setDouble(3, restaurant.getRating());
 			st.setString(4, restaurant.getAddress());
-			st.setInt(5, restaurant.getRestaurantId());
 			st.setString(5, restaurant.getImageURL());
+			st.setInt(6, restaurant.getOwnerId());
+			st.setInt(7, restaurant.getRestaurantId());
 
 			int rows = st.executeUpdate();
 
@@ -131,7 +165,6 @@ public class RestaurantDAOImpl implements RestaurantDAO {
 
 		return isUpdated;
 	}
-
 	@Override
 	public boolean deleteRestaurant(int id) {
 

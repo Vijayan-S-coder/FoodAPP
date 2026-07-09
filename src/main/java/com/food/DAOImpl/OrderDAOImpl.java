@@ -15,11 +15,13 @@ import com.food.utility.DBConnection;
 
 public class OrderDAOImpl implements OrderDAO {
 
-	private static final String INSERT_QUERY = "INSERT INTO `orders`(userId,restaurantId,totalAmount,status,paymentMethod) "
-			+ "VALUES(?,?,?,?,?) ";
+	private static final String INSERT_QUERY = "INSERT INTO `orders`(userId,restaurantId,totalAmount,status,paymentMethod,deliveryAddress) "
+			+ "VALUES(?,?,?,?,?,?) ";
 	private static final String GET_ORDER = "SELECT * FROM orders " + "WHERE orderId = ? ";
 	private static final String GET_ALL_ORDERS = "SELECT * FROM orders";
 	private static final String STATUS_UPDATE = "UPDATE orders SET status = ? " + "WHERE orderId = ? ";
+	private static final String GET_ALL_ORDERS_BY_USER_ID = "SELECT * FROM orders WHERE userId = ?";
+	private static final String GET_ALL_ORDERS_BY_RESTAURANT = "SELECT * FROM orders WHERE restaurantId = ?";
 
 	@Override
 	public int addOrder(Order order) {
@@ -37,6 +39,7 @@ public class OrderDAOImpl implements OrderDAO {
 			st.setDouble(3, order.getTotalAmount());
 			st.setString(4, order.getStatus());
 			st.setString(5, order.getPaymentMethod());
+			st.setString(6, order.getDeliveryAddress());
 
 			int row = st.executeUpdate();
 
@@ -75,8 +78,9 @@ public class OrderDAOImpl implements OrderDAO {
 				double totalAmount = result.getDouble("totalAmount");
 				String status = result.getString("status");
 				String paymentMethod = result.getString("paymentMethod");
+				String deliveryAddress = result.getString("delivery_address");
 
-				order = new Order(id, userId, restaurantId, orderDate, totalAmount, status, paymentMethod);
+				order = new Order(id, userId, restaurantId, orderDate, totalAmount, status, paymentMethod,deliveryAddress);
 
 			}
 
@@ -106,8 +110,9 @@ public class OrderDAOImpl implements OrderDAO {
 				double totalAmount = result.getDouble("totalAmount");
 				String status = result.getString("status");
 				String paymentMethod = result.getString("paymentMethod");
+				String deliveryAddress = result.getString("delivery_address");
 
-				Order order = new Order(id, userId, restaurantId, orderDate, totalAmount, status, paymentMethod);
+				Order order = new Order(id, userId, restaurantId, orderDate, totalAmount, status, paymentMethod,deliveryAddress);
 
 				orders.add(order);
 			}
@@ -116,6 +121,71 @@ public class OrderDAOImpl implements OrderDAO {
 			e.printStackTrace();
 		}
 
+		return orders;
+	}
+	@Override
+	public List<Order> getAllOrdersByRestaurant(int restaurantId) {
+		
+		List<Order> orders = new ArrayList<Order>();
+		
+		try (Connection connection = DBConnection.getConnection();
+				PreparedStatement statement = connection.prepareStatement(GET_ALL_ORDERS_BY_RESTAURANT);
+				
+				) {
+			statement.setInt(1, restaurantId);
+			ResultSet result = statement.executeQuery();
+			
+			while (result.next()) {
+				int id = result.getInt("orderId");
+				int userId = result.getInt("userId");
+				Timestamp orderDate = result.getTimestamp("orderDate");
+				double totalAmount = result.getDouble("totalAmount");
+				String status = result.getString("status");
+				String paymentMethod = result.getString("paymentMethod");
+				String deliveryAddress = result.getString("delivery_address");
+				
+				Order order = new Order(id, userId, restaurantId, orderDate, totalAmount, status, paymentMethod,deliveryAddress);
+				
+				orders.add(order);
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		return orders;
+	}
+	
+	@Override
+	public List<Order> getAllOrdersByUserId(int userId) {
+		
+		List<Order> orders = new ArrayList<Order>();
+		
+		try (Connection connection = DBConnection.getConnection();
+				PreparedStatement st = connection.prepareStatement(GET_ALL_ORDERS_BY_USER_ID);
+				
+				) {
+			st.setInt(1,userId);
+			ResultSet result = st.executeQuery();
+			
+			while (result.next()) {
+				int id = result.getInt("orderId");
+				int restaurantId = result.getInt("restaurantId");
+				Timestamp orderDate = result.getTimestamp("orderDate");
+				double totalAmount = result.getDouble("totalAmount");
+				String status = result.getString("status");
+				String paymentMethod = result.getString("paymentMethod");
+				String deliveryAddress = result.getString("delivery_address");
+				
+				Order order = new Order(id, userId, restaurantId, orderDate, totalAmount, status, paymentMethod,deliveryAddress);
+				
+				orders.add(order);
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
 		return orders;
 	}
 

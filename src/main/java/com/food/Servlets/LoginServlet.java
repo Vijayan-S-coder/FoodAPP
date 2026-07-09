@@ -28,10 +28,22 @@ public class LoginServlet extends HttpServlet{
 		UserDAOImpl userDAO = new UserDAOImpl();
 		User user = userDAO.getUserByEmail(email);
 		
-		if((user.getEmail().equals(email)) && (BCrypt.checkpw(password, user.getPassword()))){
+		if((user != null)&&(user.getEmail().equals(email)) && (BCrypt.checkpw(password, user.getPassword()))){
 			session.setAttribute("email", email);
+			System.out.println(email);
 			session.setAttribute("user", user);
-			resp.sendRedirect("RestaurantServlet");
+			System.out.println(user.getRole());
+			
+			if(user.getRole().equalsIgnoreCase("Restaurant Owner")) {
+				resp.sendRedirect("OwnerDashBoardServlet");
+			}
+			
+			else if(user.getRole().equalsIgnoreCase("Admin")) {
+				resp.sendRedirect("AdminServlet");
+			}
+			else {
+				resp.sendRedirect("RestaurantServlet");
+			}
 		}
 		else {
 			resp.sendRedirect("login.html");

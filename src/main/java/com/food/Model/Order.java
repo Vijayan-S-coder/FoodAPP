@@ -11,22 +11,24 @@ public class Order {
 	private double totalAmount;
 	private String status;
 	private String paymentMethod;
+	private String deliveryAddress;
 
 	public Order() {
 		super();
 	}
 	
-	public Order(int userId, int restaurantId, double totalAmount, String status, String paymentMethod) {
+	public Order(int userId, int restaurantId, double totalAmount, String status, String paymentMethod,String deliveryAddress) {
 		super();
 		this.userId = userId;
 		this.restaurantId = restaurantId;
 		this.totalAmount = totalAmount;
 		this.status = status;
 		this.paymentMethod = paymentMethod;
+		this.deliveryAddress = deliveryAddress;
 	}
 
 	public Order(int orderId, int userId, int restaurantId, Timestamp orderDate, double totalAmount, String status,
-			String paymentMethod) {
+			String paymentMethod,String deliveryAddress) {
 		super();
 		this.orderId = orderId;
 		this.userId = userId;
@@ -35,6 +37,7 @@ public class Order {
 		this.totalAmount = totalAmount;
 		this.status = status;
 		this.paymentMethod = paymentMethod;
+		this.deliveryAddress = deliveryAddress;
 	}
 
 	public int getOrderId() {
@@ -92,13 +95,23 @@ public class Order {
 	public void setPaymentMethod(String paymentMethod) {
 		this.paymentMethod = paymentMethod;
 	}
+	
+
+	public String getDeliveryAddress() {
+		return deliveryAddress;
+	}
+
+	public void setDeliveryAddress(String deliveryAddress) {
+		this.deliveryAddress = deliveryAddress;
+	}
 
 	@Override
 	public String toString() {
-		return "OrderDAO [orderId=" + orderId + ", userId=" + userId + ", restaurantId=" + restaurantId + ", orderDate="
+		return "Order [orderId=" + orderId + ", userId=" + userId + ", restaurantId=" + restaurantId + ", orderDate="
 				+ orderDate + ", totalAmount=" + totalAmount + ", status=" + status + ", paymentMethod=" + paymentMethod
-				+ "]";
+				+ ", deliveryAddress=" + deliveryAddress + "]";
 	}
+
 	
 	
 	
